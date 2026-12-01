@@ -5,6 +5,7 @@ Every page reuses the home page's <helmet> styles, header and footer verbatim
 """
 import re
 import sys
+from urllib.parse import quote
 from pathlib import Path
 
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/claude/site")
@@ -45,6 +46,19 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 .tl-dot{position:absolute;left:134px;top:6px;width:11px;height:11px;border-radius:50%;background:#E3B42A;box-shadow:0 0 0 4px #F7F5EF}
 @media (max-width: 700px){.tl{grid-template-columns:1fr;padding-left:28px}.tl::before{left:5px}.tl-dot{left:0}}
 """
+
+# Documents already published on the company's current website.
+LIVE = "https://www.prasadityaarc.co.in/wp-content/plugins/uploads/"
+
+
+def policy(slug):
+    """A signed policy PDF supplied by the company, hosted with the site."""
+    return f"./assets/policies/{slug}.pdf"
+
+
+def live(name):
+    return LIVE + quote(name)
+
 
 F_SERIF = "Lora, Georgia, 'Times New Roman', serif"
 F_SANS = "Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif"

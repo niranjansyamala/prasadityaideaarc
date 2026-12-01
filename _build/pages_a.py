@@ -6,7 +6,7 @@ PH = '<span class="ph">{}</span>'.format  # placeholder text, greyed like the ho
 # ABOUT
 # =====================================================================
 timeline = [
-    ("March 2007", "Incorporated in Hyderabad",
+    ("27 March 2007", "Incorporated in Hyderabad",
      "Pridhvi Asset Reconstruction and Securitisation Company Limited (PARAS) is incorporated, CIN U67120TG2007PLC053327."),
     ("9 April 2008", "Registered with the Reserve Bank of India",
      "Registered as an asset reconstruction company under Section 3 of the SARFAESI Act, 2002."),
@@ -14,8 +14,8 @@ timeline = [
      "The first full year of acquisitions from banks and financial institutions. An annual report has been published every year since."),
     (PH("[Year]"), "Partners in equity",
      "Union Bank of India, Punjab National Bank, UCO Bank and Zen Money join as shareholders."),
-    (PH("[Date]"), "Renamed Prasaditya ARC Limited",
-     "The company takes the name of its promoter group."),
+    ("11 March 2026", "Renamed Prasaditya ARC Limited",
+     "The name changes from Pridhvi Asset Reconstruction and Securitisation Company Limited, with a fresh certificate of incorporation."),
     ("24 April 2026", "Fresh Certificate of Registration",
      "The Reserve Bank of India issues a fresh Certificate of Registration in the new name."),
 ]
@@ -70,8 +70,8 @@ about = (
                     ("Corporate Identity Number", "U67120TG2007PLC053327"),
                     ("Regulator", "Reserve Bank of India, under Section 3 of the SARFAESI Act, 2002"),
                     ("Date of registration", "9 April 2008; fresh Certificate of Registration in the new name issued 24 April 2026"),
-                    ("RBI registration number", PH("[—]")),
-                    ("Registered and corporate office", "Plot No. 6, 6A, 6B, 4th Floor, Raja Praasadamu, Kondapur, Hyderabad, Telangana 500 084, India")]),
+                    ("RBI registration number", "008/2008"),
+                    ("Registered and corporate office", "D.No. 1-55, Raja Praasadamu, 4th Floor, Wing-I, Masjid Banda Road, Kondapur, Hyderabad, Telangana 500 084, India")]),
               id_="registration", label_id="registration-h", gap=32)
 )
 write("About", "About", about)
@@ -90,33 +90,42 @@ def person(name, role, bio, img=None, initials=None, placeholder=False):
             f'{label(role)}<span style="font-size: 15px; color: #4B5160">{bio}</span></div></div>')
 
 board = [
+    person("J. Krishna Kishore", "Independent Director",
+           "Chartered Accountant and former Indian Revenue Service officer. Chief Executive Officer of the Andhra Pradesh Economic Development Board from 2015 to 2019; retired as Chief Commissioner of Income Tax, Karnataka, in February 2024.",
+           "dir-krishna-kishore.png"),
     person("M. Siva Rama Vara Prasad", "Promoter Director",
-           "Chief promoter and chairperson of the Prasaditya Group.",
+           "Metallurgical engineer. Promoter of the company, and chief promoter and chairperson of the Prasaditya Group.",
            "96f8921ea57c17ccfef9e05d0d9219d0.png"),
-    person("Koteswara Rao SSR", "Chairperson and Independent Director",
-           "Fellow of the Institute of Chartered Accountants of India and senior partner at Brahmayya &amp; Co., Hyderabad. Former President of the Federation of Andhra Pradesh Chambers of Commerce and Industry.",
-           "8db4c4b135d3278badee6b5510c689af.png"),
+    person("Dr. Nimmagadda Ramesh Kumar", "Independent Director",
+           "Retired Indian Administrative Service officer of the 1982 batch. Former Finance Secretary to the Government of Andhra Pradesh and former State Election Commissioner of Andhra Pradesh.",
+           "dir-ramesh-kumar.png"),
+    person("K. Kalyani", "Independent Director",
+           "Postgraduate in commerce from the University of Madras and CAIIB. Joined Syndicate Bank in 1985 and retired as Chief General Manager of Canara Bank in March 2025.",
+           "dir-kalyani.png"),
+    person("V. Ramagopal", "Independent Director",
+           "Postgraduate in science and Certified Associate of the Indian Institute of Bankers. Former General Manager of Andhra Bank; appointed Executive Director of Indian Bank in 2009 and retired in 2011.",
+           "dir-ramagopal.jpg"),
     person("R. Mallikarjuna", "Managing Director &amp; CEO",
            "Former General Manager of Andhra Bank, where he headed recovery and legal, and former Presiding Officer of Debts Recovery Tribunal I, Hyderabad. A registered Insolvency Professional.",
            "03bc2d60f458d22444bec0d35604bb98.png"),
-    person("[Name]", "Independent Director", "[Short biography: former role, institution and relevant experience.]", initials="—", placeholder=True),
-    person("[Name]", "Independent Director", "[Short biography: former role, institution and relevant experience.]", initials="—", placeholder=True),
-    person("[Name]", "Nominee Director", "[Nominating shareholder and short biography.]", initials="—", placeholder=True),
 ]
 mgmt = [
     person("R. Mallikarjuna", "Managing Director &amp; CEO",
-           "Leads acquisitions, resolution and the company's relationships with lenders and investors.", "03bc2d60f458d22444bec0d35604bb98.png"),
+           "Joined the company in April 2022 after serving as Presiding Officer of Debts Recovery Tribunal I, Hyderabad.", "03bc2d60f458d22444bec0d35604bb98.png"),
+    person("V.S. Ranga Rao", "Vice President &amp; Chief Financial Officer",
+           "Postgraduate in management and CAIIB. Served Andhra Bank for nearly 30 years from 1978. With the company since 2012; heads acquisitions, finance and operations.",
+           "mgmt-ranga-rao.png"),
     person("K.V. Ramakrishna Prasad", "Vice President (Legal &amp; Resolutions)",
-           "Heads legal and resolutions, and is the company's Grievance Redressal Officer.", initials="KR"),
-    person("[Name]", "Chief Financial Officer", "[Short biography.]", initials="—", placeholder=True),
-    person("[Name]", "Company Secretary &amp; Compliance Officer", "[Short biography.]", initials="—", placeholder=True),
+           "Advocate and former bank law officer. Joined the company in 2016 from Kotak Mahindra Bank, where he was Zonal Head (Recovery). He is the company's Grievance Redressal Officer.",
+           "mgmt-ramakrishna-prasad.png"),
+    person("V. Vani", "Company Secretary", "Company Secretary and key managerial personnel of the company.", initials="VV"),
 ]
 leadership = (
     hero(crumbs(("Leadership", None)), "Board and management",
          "The board of directors and the management team of Prasaditya ARC Limited.")
     + subnav([("board", "Board of directors"), ("management", "Management"), ("committees", "Board committees")])
     + section(head_block("Board of directors", None, "board-h")
-              + grid(board, 300) + note("Grey entries are placeholders for directors whose details are to be added."),
+              + grid(board, 300),
               id_="board", label_id="board-h")
     + section(head_block("Management", "The people who run acquisitions, resolution, finance and compliance day to day.", "mgmt-h")
               + grid(mgmt, 260), bg="#F7F5EF", id_="management", label_id="mgmt-h")
@@ -205,9 +214,8 @@ careers = (
               label_id="who-h")
     + section(head_block("Current openings", "Openings are listed here as they arise.", "open-h")
               + table(["Role", "Function", "Location", "Experience", ""],
-                      [[PH("[Role]"), PH("[Function]"), "Hyderabad", PH("[— years]"), PH("[Apply]")],
-                       [PH("[Role]"), PH("[Function]"), "Hyderabad", PH("[— years]"), PH("[Apply]")]], 640, (2, 3))
-              + note("Replace the bracketed rows with current openings, or with “No openings at present” when there are none."),
+                      [["Legal Manager", "Legal &amp; Resolutions", "Hyderabad", "As set out in the notice", pdf("Details (PDF)", live("Legal Manager.pdf"))],
+                       ["Legal Trainee", "Legal &amp; Resolutions", "Hyderabad", "As set out in the notice", pdf("Details (PDF)", live("Legal Trainee.pdf"))]], 640, (2,)),
               bg="#F7F5EF", label_id="open-h", gap=32)
     + section(
         f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">'
@@ -262,7 +270,7 @@ contact = (
         f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 40px 64px; align-items: start">'
         f'<div style="display: flex; flex-direction: column; gap: 36px">'
         + contact_card("Registered and corporate office", "Prasaditya ARC Limited",
-                       ["Plot No. 6, 6A, 6B, 4th Floor, Raja Praasadamu, Kondapur, Hyderabad, Telangana 500 084, India",
+                       ["D.No. 1-55, Raja Praasadamu, 4th Floor, Wing-I, Masjid Banda Road, Kondapur, Hyderabad, Telangana 500 084, India",
                         '<a href="tel:+914041413333">+91-40-41413333</a>', '<a href="mailto:co@prasadityaarc.co.in">co@prasadityaarc.co.in</a>',
                         "Office hours: " + PH("[Monday to Saturday, 9:30 am to 6:00 pm]")])
         + contact_card("Auctions and tenders", "Questions about a sale notice",
@@ -279,7 +287,7 @@ contact = (
                              ["For corrections to credit information reported by us.",
                               '<a href="mailto:customercare@prasadityaarc.co.in">customercare@prasadityaarc.co.in</a>']),
                 contact_card("Shareholders and investors", "Investor grievances",
-                             ["Company Secretary &amp; Compliance Officer: " + PH("[Name]"), PH("[investor email]"),
+                             ["Company Secretary: V. Vani", PH("[investor email]"),
                               '<a href="Investors.dc.html#grievance">Investor grievance redressal</a>'])], 260, "36px 40px")
         + note("Our customer grievance redressal policy and Fair Practice Code are published under corporate governance. "
                '<a href="Governance.dc.html#policies">Read the policies</a>.'),

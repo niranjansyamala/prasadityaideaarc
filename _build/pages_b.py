@@ -142,8 +142,8 @@ investors = (
                           doc_row("Material contracts and documents for inspection", "Listed in the offer document", "With the RHP", "later")]),
               id_="shareholders", label_id="sh-h", gap=32)
     + section(head_block("Investor grievance redressal", "Shareholders and investors can write to the Company Secretary and Compliance Officer.", "grv-h", color="#FFFFFF", intro_color="#D7DBE3")
-              + grid([f'<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 3px solid #E3B42A">{label("Compliance Officer", "#E3B42A")}'
-                      f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 22px; color: #FFFFFF">[Name]</span><span>Company Secretary &amp; Compliance Officer</span><span>[email] · +91-40-41413333</span></div>',
+              + grid([f'<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 3px solid #E3B42A">{label("Company Secretary", "#E3B42A")}'
+                      f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 22px; color: #FFFFFF">V. Vani</span><span>Company Secretary</span><span>[email] · +91-40-41413333</span></div>',
                       f'<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #2C3B57">{label("Registrar and share transfer agent", "#E3B42A")}'
                       f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 22px; color: #FFFFFF">[Registrar]</span><span>[address, phone and email]</span></div>',
                       f'<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #2C3B57">{label("Customer complaints", "#E3B42A")}'
@@ -158,8 +158,18 @@ write("Investors", "Investor Relations", investors)
 # FINANCIALS
 # =====================================================================
 years = [f"{y}-{str(y + 1)[2:]}" for y in range(2025, 2007, -1)]  # 2025-26 ... 2008-09
+AR = {"2008-09": "Annual_Report_08-09.pdf", "2009-10": "Annual_Report_2009-10.pdf", "2010-11": "Annual_Report_2010-11.pdf",
+      "2011-12": "Annual Report 2011-12.pdf", "2012-13": "AnnualRepor2012-13.pdf", "2013-14": "AnnualReport2013-14.pdf",
+      "2014-15": "AnnualReport2014-15.pdf", "2015-16": "AnnualReport2015-16.pdf", "2016-17": "Annual_Report_17.pdf",
+      "2017-18": "Annual_Report.pdf", "2018-19": "Annual Report 2018-19.pdf", "2019-20": "Annual Report 2019-20.pdf",
+      "2020-21": "Annual Report 2020-21.pdf", "2021-22": "Annual Report FY.2021-22-1.pdf", "2022-23": "Annual Report FY.22-23.pdf",
+      "2023-24": "Annual Report 2023-24.pdf", "2024-25": "PARAS Annual Report FY2024-25.pdf", "2025-26": "PARC ANNUAL REPORT 2025-26.pdf"}
+RET = {**{y: f"Annual Return {y}.pdf" for y in ("2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25")},
+       "2025-26": "Form MGT-9_Extract of Annual Return_FY 2025-26.pdf"}
 def yr_row(y):
-    return [f"Annual report {y}", pdf("Annual report (PDF)"), pdf("Annual return extract (PDF)") if int(y[:4]) >= 2014 else '<span class="ph">—</span>']
+    ret = (pdf("Annual return extract (PDF)" if y == "2025-26" else "Annual return (PDF)", live(RET[y]))
+           if y in RET else '<span class="ph">—</span>')
+    return [f"Annual report {y}", pdf("Annual report (PDF)", live(AR[y])), ret]
 recent, older = years[:8], years[8:]
 
 metric = lambda k, d: (f'<div style="display: flex; flex-direction: column; gap: 12px"><span class="rule" aria-hidden="true"></span>'
@@ -192,7 +202,7 @@ financials = (
     + section(head_block("Regulatory disclosures", None, "dis-h")
               + grid([ruled("Disclosures under RBI directions", "Disclosures required of asset reconstruction companies in the notes to the financial statements.", pdf("Latest (PDF)")),
                       ruled("Security receipts and trusts", "Details of trusts and security receipts outstanding, as required to be disclosed.", pdf("Latest (PDF)")),
-                      ruled("CSR", "Corporate social responsibility policy, annual action plan and amounts spent.", pdf("Latest (PDF)"))]),
+                      ruled("CSR", "Corporate social responsibility policy, annual action plan and amounts spent.", pdf("CSR policy and report 2026 (PDF)", live("CSR Policy & Report 2026.pdf")))]),
               bg="#F7F5EF", id_="disclosures", label_id="dis-h")
 )
 write("Financials", "Financials", financials)
@@ -200,53 +210,69 @@ write("Financials", "Financials", financials)
 # =====================================================================
 # GOVERNANCE
 # =====================================================================
-committee = lambda name, purpose: (
+committee = lambda name, purpose, chair=None, members=None: (
     f'<div class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 26px">{h3(name, 20)}{p(purpose, 15)}'
     f'<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: 14px; color: #4B5160">'
-    f'<dt style="font-weight: 700; color: #152238">Chair</dt><dd style="margin: 0">{PH("[Name]")}</dd>'
-    f'<dt style="font-weight: 700; color: #152238">Members</dt><dd style="margin: 0">{PH("[Names]")}</dd></dl>'
+    f'<dt style="font-weight: 700; color: #152238">Chair</dt><dd style="margin: 0">{chair or PH("[Name]")}</dd>'
+    f'<dt style="font-weight: 700; color: #152238">Members</dt><dd style="margin: 0">{members or PH("[Names]")}</dd></dl>'
     f'<div>{pdf("Terms of reference (PDF)")}</div></div>')
 
-pol = lambda t, d, live: (t, d, chip("Published", "on") if live else chip("To be published", "soon"), pdf("PDF") if live else '<span class="ph">—</span>')
+pol = lambda t, d, url=None: (t, d, chip("Published", "on") if url else chip("To be published", "soon"), pdf("PDF", url) if url else '<span class="ph">—</span>')
 
 governance = (
     hero(crumbs(("Investor Relations", "Investors.dc.html"), ("Corporate governance", None)), "Corporate governance",
          "The board, its committees and their terms of reference, and the policies covering how we deal with borrowers, "
          "investors, employees and related parties.")
     + subnav([("board", "Board"), ("committees", "Committees"), ("policies", "Policies"), ("codes", "Codes of conduct")])
-    + section(head_block("Board composition", "Led by an independent chairperson, Koteswara Rao SSR.", "board-h", ("Leadership.dc.html", "Board and management"))
+    + section(head_block("Board composition", None, "board-h", ("Leadership.dc.html", "Board and management"))
               + '<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px">'
               + "".join(f'<div style="display: flex; flex-direction: column; gap: 10px"><span class="rule" aria-hidden="true"></span>'
                         f'<dt style="font-family: {F_SANS}; font-weight: 700; font-size: 13px; color: #5F6673">{k}</dt>'
-                        f'<dd style="margin: 0; font-family: {F_SERIF}; font-weight: 600; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; color: #8A8A8A">[—]</dd></div>'
-                        for k in ["Directors", "Independent directors", "Women directors", "Board meetings in 2025-26"])
+                        f'<dd style="margin: 0; font-family: {F_SERIF}; font-weight: 600; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; color: #152238">{v}</dd></div>'
+                        for k, v in [("Directors", "6"), ("Independent directors", "4"), ("Women directors", "1"), ("Board meetings in 2025-26", "6")])
               + "</dl>", id_="board", label_id="board-h")
     + section(head_block("Board committees", None, "com-h")
-              + grid([committee("Audit Committee", "Oversees financial reporting, internal controls, the auditors and related-party transactions."),
-                      committee("Nomination and Remuneration Committee", "Board appointments, evaluation and remuneration of directors and senior management."),
-                      committee("Stakeholders' Relationship Committee", "Resolves the grievances of shareholders and security holders."),
-                      committee("Risk Management Committee", "Reviews credit, market, operational and compliance risk."),
-                      committee("Corporate Social Responsibility Committee", "Recommends the CSR policy and monitors spending."),
-                      committee("IT Strategy Committee", "Oversees information technology and cyber security.")], 300, "24px 24px"),
+              + grid([committee("Audit Committee", "Oversees financial reporting, internal controls, the auditors and related-party transactions.",
+                                "N. Ramesh Kumar", "K. Kalyani, M. Siva Rama Vara Prasad"),
+                      committee("Nomination and Remuneration Committee", "Board appointments, evaluation and remuneration of directors and senior management.",
+                                "N. Ramesh Kumar", "M. Siva Rama Vara Prasad, J. Krishna Kishore, K. Kalyani"),
+                      committee("Stakeholders' Relationship Committee", "Resolves the grievances of shareholders and security holders.",
+                                "M. Siva Rama Vara Prasad", "J. Krishna Kishore, V. Ramagopal"),
+                      committee("Risk Management Committee", "Reviews credit, market, operational and compliance risk.",
+                                "J. Krishna Kishore", "K. Kalyani, R. Mallikarjuna"),
+                      committee("Corporate Social Responsibility Committee", "Recommends the CSR policy and monitors spending.",
+                                "J. Krishna Kishore", "N. Ramesh Kumar, M. Siva Rama Vara Prasad, R. Mallikarjuna"),
+                      committee("Executive Committee", "Sanctions acquisitions of financial assets, investments in security receipts and resolution proposals, and recommends policy matters to the board.",
+                                "J. Krishna Kishore", "N. Ramesh Kumar, M. Siva Rama Vara Prasad, V. Ramagopal, R. Mallikarjuna"),
+                      committee("IPO Committee", "Constituted for matters relating to the proposed initial public offering.",
+                                "M. Siva Rama Vara Prasad", "J. Krishna Kishore, V. Ramagopal, R. Mallikarjuna")], 300, "24px 24px")
+              + note("Composition as constituted in October 2026."),
               bg="#F7F5EF", id_="committees", label_id="com-h", gap=32)
     + section(head_block("Policies", None, "pol-h")
               + table(["Policy", "What it covers", "Status", ""],
-                      [pol("Fair Practice Code", "How we deal with borrowers, from acquisition of the loan to closure", True),
-                       pol("Customer grievance redressal policy", "How complaints are received, escalated and resolved", True),
-                       pol("Policy on related-party transactions", "Approval and disclosure of transactions with related parties", False),
-                       pol("Nomination and remuneration policy", "Criteria for appointing and paying directors and senior management", False),
-                       pol("Whistle-blower policy and vigil mechanism", "How directors and employees can report concerns", False),
-                       pol("Policy on materiality of events", "Which events are disclosed to the stock exchanges", False),
-                       pol("Policy on preservation and archival of documents", "How long records are kept and published", False),
-                       pol("Dividend distribution policy", "How the board decides on dividends", False),
-                       pol("Corporate social responsibility policy", "Areas of CSR activity and how projects are chosen", False),
-                       pol("Prevention of sexual harassment policy", "Under the POSH Act, 2013", False)], 760, (2,))
-              + note("Status of each policy to be confirmed before publication."),
+                      [pol("Fair Practice Code", "How we deal with borrowers, from acquisition of the loan to closure", live("Fair_Practice_Code.pdf")),
+                       pol("Customer grievance redressal policy", "How complaints are received, escalated and resolved", live("Customer Grievance redressal Policy.pdf")),
+                       pol("Policy on materiality of related party transactions and dealing with related party transactions", "Approval and disclosure of transactions with related parties", policy("related-party-transactions-policy")),
+                       pol("Nomination and remuneration policy", "Criteria for appointing and paying directors and senior management", policy("nomination-and-remuneration-policy")),
+                       pol("Whistle blower policy", "How directors and employees can report concerns", policy("whistle-blower-policy")),
+                       pol("Policy on determination of materiality of events or information for disclosure", "Which events and information are disclosed to the stock exchanges", policy("materiality-of-events-policy")),
+                       pol("Materiality policy", "Approved by the board on November 6, 2026", policy("materiality-policy")),
+                       pol("Archival policy", "How long records are kept and published", policy("archival-policy")),
+                       pol("Dividend distribution policy", "How the board decides on dividends", policy("dividend-distribution-policy")),
+                       pol("Corporate social responsibility policy", "Areas of CSR activity and how projects are chosen", policy("csr-policy")),
+                       pol("Risk management policy", "How risks are identified, assessed and managed", policy("risk-management-policy")),
+                       pol("Policy for prevention, prohibition and redressal of sexual harassment", "Under the POSH Act, 2013", policy("posh-policy")),
+                       pol("Policy for determining material subsidiaries", "How a material subsidiary is identified", policy("material-subsidiaries-policy")),
+                       pol("Policy on succession planning for the board and senior management", "Planning for changes in the board and senior management", policy("succession-planning-policy")),
+                       pol("Policy to promote diversity on the board of directors", "Diversity in the composition of the board", policy("board-diversity-policy")),
+                       pol("Policy on evaluation of performance of the board of directors", "How the board, its committees and directors are evaluated", policy("board-evaluation-policy")),
+                       pol("Familiarisation programmes for independent directors", "How independent directors are introduced to the company and its business", policy("familiarisation-programme-independent-directors")),
+                       pol("Policy for inquiry in case of leak or suspected leak of unpublished price-sensitive information", "How a leak or suspected leak is inquired into", policy("upsi-leak-inquiry-policy"))], 760, (2,)),
               id_="policies", label_id="pol-h", gap=32)
     + section(head_block("Codes of conduct", None, "codes-h")
-              + grid([ruled("Code of conduct for directors and senior management", "Standards of conduct and the duties of independent directors.", pdf("PDF")),
-                      ruled("Code for prevention of insider trading", "Under the SEBI (Prohibition of Insider Trading) Regulations, 2015, effective on listing.", chip("On listing", "later")),
-                      ruled("Code of fair disclosure", "Practices for fair disclosure of unpublished price-sensitive information.", chip("On listing", "later"))]),
+              + grid([ruled("Code of conduct for the board of directors and senior management", "Standards of conduct for directors and senior management.", pdf("PDF", policy("code-of-conduct-board-and-senior-management"))),
+                      ruled("Code of conduct for regulating and monitoring trading by designated persons", "Under the SEBI (Prohibition of Insider Trading) Regulations, 2015.", pdf("PDF", policy("code-of-conduct-trading-by-designated-persons"))),
+                      ruled("Code of conduct for fair disclosures", "Practices for fair disclosure of unpublished price-sensitive information.", pdf("PDF", policy("code-of-fair-disclosure")))]),
               bg="#F7F5EF", id_="codes", label_id="codes-h")
 )
 write("Governance", "Corporate governance", governance)
