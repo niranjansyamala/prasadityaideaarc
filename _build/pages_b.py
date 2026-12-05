@@ -94,22 +94,22 @@ investors = (
          "offering, kept in one place and published as they are filed.",
          f'<div class="in in-4" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">{btn("Ipo.dc.html", "About the proposed offering")}'
          f'{btn("#grievance", "Investor grievances", "btn-ow")}</div>')
-    + subnav([("drhp", "DRHP"), ("restated", "Restated financials"), ("offer-docs", "Material creditors and industry report"),
+    + subnav([("ipo", "IPO"), ("restated", "Restated financials"), ("offer-docs", "Material creditors and industry report"),
               ("reports", "Annual reports"), ("group", "Group companies"), ("governance", "Governance"),
               ("shareholders", "Shareholders"), ("grievance", "Grievance redressal")])
     + section(
         f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">'
-        f'<div style="display: flex; flex-direction: column; gap: 16px">{h2("Draft Red Herring Prospectus", "drhp-h")}'
-        + p("The DRHP will be hosted here, with the prescribed disclaimer, once it is filed with SEBI and the stock exchanges. "
+        f'<div style="display: flex; flex-direction: column; gap: 16px">{h2("IPO", "ipo-h")}'
+        + p("Documents relating to the proposed initial public offering. The Draft Red Herring Prospectus (DRHP) will be hosted here, with the prescribed disclaimer, once it is filed with SEBI and the stock exchanges. "
             "Visitors will be asked to confirm they have read the disclaimer before the document opens.") + "</div>"
         + f'<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #152238; border-radius: 2px; border-top: 3px solid #E3B42A">'
-        + label("Status", "#E3B42A") + f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 28px; color: #FFFFFF">Not yet filed</span>'
+        + label("Draft Red Herring Prospectus", "#E3B42A") + f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 28px; color: #FFFFFF">Not yet filed</span>'
         + '<span style="font-size: 15px; color: #D7DBE3">Filing date, SEBI and exchange links, and any addenda will appear here.</span>'
         + f'<dl style="margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; color: #C5CAD6">'
         + f'<dt style="font-weight: 700; color: #FFFFFF">Filed with SEBI</dt><dd style="margin: 0">[—]</dd>'
         + f'<dt style="font-weight: 700; color: #FFFFFF">Book running lead managers</dt><dd style="margin: 0">[—]</dd>'
         + f'<dt style="font-weight: 700; color: #FFFFFF">Registrar to the offer</dt><dd style="margin: 0">[—]</dd></dl></div></div>',
-        id_="drhp", label_id="drhp-h")
+        id_="ipo", label_id="ipo-h")
     + section(head_block("Restated financial information", "Restated Financial Information of the company for the periods covered by the Draft Red Herring Prospectus.", "restated-h")
               + doc_list([doc_row("Restated Financial Information",
                                   "As at and for the three months ended June 30, 2026 and for the financial years ended March 31, 2026, March 31, 2025 and March 31, 2024",
@@ -278,6 +278,60 @@ governance = (
 write("Governance", "Corporate governance", governance)
 
 # =====================================================================
+# DISCLOSURES (Regulation 46)
+# =====================================================================
+_st = {"pub": ("Published", "on"), "soon": ("To be published", "soon"), "later": ("After listing", "later"), "na": ("Not applicable", "later")}
+
+def r46(particulars, detail, kind, link=None):
+    t, k = _st[kind]
+    act = (pdf(link[0], link[1]) if link[1].endswith(".pdf") else more(link[1], link[0])) if link else '<span class="ph">—</span>'
+    return [f'<span style="font-weight: 700; color: #152238">{particulars}</span>'
+            + (f'<br><span style="font-size: 14px; font-weight: 400; color: #5F6673">{detail}</span>' if detail else ""), chip(t, k), act]
+
+reg46 = [
+    r46("Details of the business", None, "pub", ("Business", "Business.dc.html")),
+    r46("Memorandum of Association and Articles of Association", None, "soon"),
+    r46("Brief profile of the board of directors", "Including directorships and full-time positions in bodies corporate", "pub", ("Board of directors", "Leadership.dc.html")),
+    r46("Terms and conditions of appointment of independent directors", None, "soon"),
+    r46("Composition of the committees of the board of directors", None, "pub", ("Committees", "Governance.dc.html#committees")),
+    r46("Code of conduct of the board of directors and senior management personnel", None, "pub", ("PDF", policy("code-of-conduct-board-and-senior-management"))),
+    r46("Vigil mechanism / whistle blower policy", None, "pub", ("PDF", policy("whistle-blower-policy"))),
+    r46("Criteria of making payments to non-executive directors", None, "soon"),
+    r46("Policy on dealing with related party transactions", None, "pub", ("PDF", policy("related-party-transactions-policy"))),
+    r46("Policy for determining material subsidiaries", None, "pub", ("PDF", policy("material-subsidiaries-policy"))),
+    r46("Familiarisation programmes imparted to independent directors", "Details of the programmes held will be added after listing", "pub", ("PDF", policy("familiarisation-programme-independent-directors"))),
+    r46("Email address for grievance redressal and other relevant details", None, "soon", ("Investor grievances", "Investors.dc.html#grievance")),
+    r46("Contact information of the designated officials responsible for assisting and handling investor grievances", None, "pub", ("Investor contacts", "Investors.dc.html#grievance")),
+    r46("Financial information", "Notices of board meetings at which financial results are considered, the financial results, and the complete annual report", "pub", ("Annual reports", "Financials.dc.html#reports")),
+    r46("Shareholding pattern", None, "later"),
+    r46("Agreements entered into with media companies and their associates", None, "later"),
+    r46("Schedule of analyst or institutional investor meets, and the presentations made to them", None, "later"),
+    r46("Audio or video recordings and transcripts of post-earnings and quarterly calls", None, "later"),
+    r46("New name and old name of the company", "Prasaditya ARC Limited, formerly Pridhvi Asset Reconstruction and Securitisation Company Limited", "pub", ("About", "About.dc.html")),
+    r46("Newspaper publications under Regulation 47(1)", None, "later"),
+    r46("Credit ratings obtained by the company for its outstanding instruments", None, "soon"),
+    r46("Separate audited financial statements of each subsidiary", "The company has no subsidiary", "na"),
+    r46("Secretarial compliance report", None, "later"),
+    r46("Policy for determination of materiality of events or information", "Under Regulation 30(4)(ii)", "pub", ("PDF", policy("materiality-of-events-policy"))),
+    r46("Contact details of the key managerial personnel authorised to determine the materiality of an event or information", "Under Regulation 30(5)", "soon"),
+    r46("Disclosures of events or information under Regulation 30", None, "later"),
+    r46("Statements of deviation or variation", "Under Regulation 32", "later"),
+    r46("Dividend distribution policy", "Under Regulation 43A", "pub", ("PDF", policy("dividend-distribution-policy"))),
+    r46("Annual return", "Under section 92 of the Companies Act, 2013", "pub", ("Annual returns", "Financials.dc.html#reports")),
+    r46("Employee benefit scheme documents", "Excluding commercial secrets", "soon"),
+]
+
+disclosures = (
+    hero(crumbs(("Disclosures", None), ("Disclosures under Regulation 46", None)), "Disclosures under Regulation 46",
+         "Information to be published on the company's website under Regulation 46 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.")
+    + section(head_block("Disclosures under Regulation 46", "Each item of Regulation 46(2), with the document or the page where it is published.", "r46-h")
+              + table(["Sr. no.", "Particulars", "Status", ""], [[str(i)] + r for i, r in enumerate(reg46, 1)], 760, (0, 2))
+              + note("The equity shares of the company are not listed. Items marked “After listing” arise only once the shares are listed on the stock exchanges."),
+              id_="regulation-46", label_id="r46-h", gap=32)
+)
+write("Disclosures", "Disclosures under Regulation 46", disclosures)
+
+# =====================================================================
 # IPO
 # =====================================================================
 stages = [("Board and shareholder approvals", "Approval of the offer by the board and shareholders.", "[status]", "later"),
@@ -306,7 +360,7 @@ ipo = (
         f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">'
         f'<div style="display: flex; flex-direction: column; gap: 16px">{h2("Where the offer stands", "st-h")}'
         + p("The usual sequence for a public offering in India. Each step will be updated here, with documents, as it is completed.")
-        + more("Investors.dc.html#drhp", "Draft Red Herring Prospectus") + "</div>"
+        + more("Investors.dc.html#ipo", "IPO documents") + "</div>"
         + f'<ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #D6D3C9">{stage_html}</ol></div>',
         label_id="st-h", pad="24px 72px")
     + section(head_block("Offer details", "To be completed from the offer document once filed.", "od-h")
