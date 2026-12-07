@@ -95,7 +95,7 @@ investors = (
          f'<div class="in in-4" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">{btn("Ipo.dc.html", "About the proposed offering")}'
          f'{btn("#grievance", "Investor grievances", "btn-ow")}</div>')
     + subnav([("ipo", "IPO"), ("restated", "Restated financials"), ("offer-docs", "Material creditors and industry report"),
-              ("reports", "Annual reports"), ("group", "Group companies"), ("governance", "Governance"),
+              ("reports", "Annual reports"), ("Disclosures.dc.html", "Disclosures"), ("group", "Group companies"), ("governance", "Governance"),
               ("shareholders", "Shareholders"), ("grievance", "Grievance redressal")])
     + section(head_block("IPO", "Documents relating to the proposed initial public offering will be published here as they are filed with SEBI and the stock exchanges.", "ipo-h", ("Ipo.dc.html", "About the proposed offering")),
         id_="ipo", label_id="ipo-h")

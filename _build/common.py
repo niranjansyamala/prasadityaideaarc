@@ -226,7 +226,8 @@ def crumbs(*parts):
 
 
 def subnav(links):
-    a = "".join(f'<a href="#{i}" class="sub">{t}</a>' for i, t in links)
+    # an entry is an anchor on this page ("group") or another page ("Disclosures.dc.html")
+    a = "".join(f'<a href="{i if ".html" in i else "#" + i}" class="sub">{t}</a>' for i, t in links)
     return (f'<div class="subnav-wrap"><nav aria-label="On this page" class="subnav" style="{GUTTER}; display: flex; flex-wrap: wrap; gap: 0 28px">{a}</nav></div>')
 
 
