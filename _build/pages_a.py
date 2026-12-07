@@ -212,10 +212,7 @@ careers = (
                       ruled("Acquisitions and valuation", "Credit and valuation specialists who assess portfolios offered by lenders."),
                       ruled("Finance, compliance and secretarial", "Accounting, trust reporting, regulatory returns and company-secretarial work.")]),
               label_id="who-h")
-    + section(head_block("Current openings", "Openings are listed here as they arise.", "open-h")
-              + table(["Role", "Function", "Location", "Experience", ""],
-                      [["Legal Manager", "Legal &amp; Resolutions", "Hyderabad", "As set out in the notice", pdf("Details (PDF)", live("Legal Manager.pdf"))],
-                       ["Legal Trainee", "Legal &amp; Resolutions", "Hyderabad", "As set out in the notice", pdf("Details (PDF)", live("Legal Trainee.pdf"))]], 640, (2,)),
+    + section(head_block("Current openings", "There are no openings at present. Openings are listed here as they arise.", "open-h"),
               bg="#F7F5EF", label_id="open-h", gap=32)
     + section(
         f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">'
@@ -281,7 +278,7 @@ contact = (
                    "Please quote your account or trust name.", "grievance-h", color=None)
         + grid([contact_card("Grievance Redressal Officer", "Mr. K.V. Ramakrishna Prasad",
                              ["Vice President (Legal &amp; Resolutions)", '<a href="tel:04041413333">040-41413333</a>',
-                              '<a href="mailto:Ramakrishnaprasadkv@prasadityaarc.co.in">Ramakrishnaprasadkv@prasadityaarc.co.in</a>']),
+                              '<a href="mailto:ramakrishnaprasadkv@prasadityaarc.co.in">ramakrishnaprasadkv@prasadityaarc.co.in</a>']),
                 contact_card("Credit information bureau complaints", "Customer care",
                              ["For corrections to credit information reported by us.",
                               '<a href="mailto:customercare@prasadityaarc.co.in">customercare@prasadityaarc.co.in</a>']),
