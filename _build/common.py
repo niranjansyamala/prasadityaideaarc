@@ -68,7 +68,7 @@ GUTTER = ("max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-a
 NAV_ITEMS = {  # file -> nav label it lights up
     "About": "About", "Leadership": "Leadership", "Business": "Business",
     "Investors": "Investor Relations", "Governance": "Investor Relations", "Ipo": "Investor Relations",
-    "Auctions": "Auctions", "Financials": "Financials", "Disclosures": "Disclosures", "Careers": "Careers", "Contact": "Contact us",
+    "Auctions": "Auctions", "Financials": "Financials", "Disclosures": "Investor Relations", "Careers": "Careers", "Contact": "Contact us",
 }
 
 

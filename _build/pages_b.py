@@ -97,18 +97,7 @@ investors = (
     + subnav([("ipo", "IPO"), ("restated", "Restated financials"), ("offer-docs", "Material creditors and industry report"),
               ("reports", "Annual reports"), ("group", "Group companies"), ("governance", "Governance"),
               ("shareholders", "Shareholders"), ("grievance", "Grievance redressal")])
-    + section(
-        f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">'
-        f'<div style="display: flex; flex-direction: column; gap: 16px">{h2("IPO", "ipo-h")}'
-        + p("Documents relating to the proposed initial public offering. The Draft Red Herring Prospectus (DRHP) will be hosted here, with the prescribed disclaimer, once it is filed with SEBI and the stock exchanges. "
-            "Visitors will be asked to confirm they have read the disclaimer before the document opens.") + "</div>"
-        + f'<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #152238; border-radius: 2px; border-top: 3px solid #E3B42A">'
-        + label("Draft Red Herring Prospectus", "#E3B42A") + f'<span style="font-family: {F_SERIF}; font-weight: 600; font-size: 28px; color: #FFFFFF">Not yet filed</span>'
-        + '<span style="font-size: 15px; color: #D7DBE3">Filing date, SEBI and exchange links, and any addenda will appear here.</span>'
-        + f'<dl style="margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px; color: #C5CAD6">'
-        + f'<dt style="font-weight: 700; color: #FFFFFF">Filed with SEBI</dt><dd style="margin: 0">[—]</dd>'
-        + f'<dt style="font-weight: 700; color: #FFFFFF">Book running lead managers</dt><dd style="margin: 0">[—]</dd>'
-        + f'<dt style="font-weight: 700; color: #FFFFFF">Registrar to the offer</dt><dd style="margin: 0">[—]</dd></dl></div></div>',
+    + section(head_block("IPO", "Documents relating to the proposed initial public offering will be published here as they are filed with SEBI and the stock exchanges.", "ipo-h", ("Ipo.dc.html", "About the proposed offering")),
         id_="ipo", label_id="ipo-h")
     + section(head_block("Restated financial information", "Restated Financial Information of the company for the periods covered by the Draft Red Herring Prospectus.", "restated-h")
               + doc_list([doc_row("Restated Financial Information",
@@ -124,17 +113,16 @@ investors = (
               + doc_list([doc_row(f"Annual report {y}", "Directors' report, audited financial statements and auditors' report", ON_FILING, "soon")
                           for y in ("2025-26", "2024-25", "2023-24")]),
               bg="#F7F5EF", id_="reports", label_id="reports-h", gap=32)
-    + section(head_block("Group companies", "Audited financial statements of each Group Company for the preceding three financial years, with the particulars below.", "group-h")
-              + f'<div style="display: flex; flex-direction: column; gap: 16px">{h3("[Name of Group Company]", color="#8A8A8A")}'
-              + table(["Financial year", "Reserves (excluding revaluation reserve)", "Sales", "Profit after tax", "Earnings per share", "Diluted earnings per share", "Net asset value", "Audited financial statements"],
-                      [[y] + [PH("[—]")] * 6 + [pdf("PDF")] for y in ("2025-26", "2024-25", "2023-24")], 980, (0, 7))
-              + "</div>"
-              + note("One table for each Group Company identified in the DRHP. Remove this section if the DRHP identifies none."),
+    + section(head_block("Group companies", "The Group Companies of the company, as identified in the offer document.", "group-h")
+              + doc_list([f'<li class="row" style="padding: 18px 20px; border-bottom: 1px solid #ECEAE3; font-weight: 700; color: #152238">{PH("[Name of Group Company]")}</li>'
+                          for _ in range(3)])
+              + note("One row for each Group Company identified in the DRHP. Remove this section if the DRHP identifies none."),
               id_="group", label_id="group-h", gap=32)
     + section(head_block("Corporate governance", "The members of the board and of each committee, and the company's corporate governance policies.", "gov-h", ("Governance.dc.html", "Governance and policies"))
               + grid([ruled("Board and committees", "Composition of the board and of each committee, with terms of reference.", more("Governance.dc.html#committees", "Committees")),
                       ruled("Policies", "Fair Practice Code, grievance redressal, related-party transactions and the other policies.", more("Governance.dc.html#policies", "Policies")),
-                      ruled("Codes of conduct", "For directors and senior management, and for the prevention of insider trading.", more("Governance.dc.html#codes", "Codes"))]),
+                      ruled("Codes of conduct", "For directors and senior management, and for the prevention of insider trading.", more("Governance.dc.html#codes", "Codes")),
+                      ruled("Disclosures", "Each item of Regulation 46 of the SEBI Listing Regulations, with where it is published.", more("Disclosures.dc.html", "Disclosures under Regulation 46"))]),
               bg="#F7F5EF", id_="governance", label_id="gov-h")
     + section(head_block("Shareholders", None, "sh-h")
               + doc_list([doc_row("Shareholding pattern", "Promoter group, partner banks and other shareholders", "Before listing", "later"),
@@ -322,7 +310,7 @@ reg46 = [
 ]
 
 disclosures = (
-    hero(crumbs(("Disclosures", None), ("Disclosures under Regulation 46", None)), "Disclosures under Regulation 46",
+    hero(crumbs(("Investor Relations", "Investors.dc.html"), ("Disclosures under Regulation 46", None)), "Disclosures under Regulation 46",
          "Information to be published on the company's website under Regulation 46 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.")
     + section(head_block("Disclosures under Regulation 46", "Each item of Regulation 46(2), with the document or the page where it is published.", "r46-h")
               + table(["Sr. no.", "Particulars", "Status", ""], [[str(i)] + r for i, r in enumerate(reg46, 1)], 760, (0, 2))

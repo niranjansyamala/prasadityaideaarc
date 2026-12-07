@@ -271,8 +271,7 @@ contact = (
         f'<div style="display: flex; flex-direction: column; gap: 36px">'
         + contact_card("Registered and corporate office", "Prasaditya ARC Limited",
                        ["D.No. 1-55, Raja Praasadamu, 4th Floor, Wing-I, Masjid Banda Road, Kondapur, Hyderabad, Telangana 500 084, India",
-                        '<a href="tel:+914041413333">+91-40-41413333</a>', '<a href="mailto:co@prasadityaarc.co.in">co@prasadityaarc.co.in</a>',
-                        "Office hours: " + PH("[Monday to Saturday, 9:30 am to 6:00 pm]")])
+                        '<a href="tel:+914041413333">+91-40-41413333</a>', '<a href="mailto:co@prasadityaarc.co.in">co@prasadityaarc.co.in</a>'])
         + contact_card("Auctions and tenders", "Questions about a sale notice",
                        ["Each sale notice names the authorised officer to contact for inspection and bidding.",
                         '<a href="Auctions.dc.html">See current notices</a>'])
