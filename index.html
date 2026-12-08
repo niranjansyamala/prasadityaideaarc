@@ -58,6 +58,7 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:81px;scroll-behavior:smooth
 .screen{min-height:calc(clamp(640px, 100vh, 1100px) - 81px);scroll-snap-align:start;box-sizing:border-box}
 footer{scroll-snap-align:end}
 @media (max-width: 900px){html{scroll-snap-type:y proximity;scroll-padding-top:79px}.screen{min-height:calc(clamp(560px, 100vh, 1100px) - 79px)}}
+section[hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </helmet>
@@ -115,7 +116,7 @@ footer{scroll-snap-align:end}
 </section>
 
 <!-- Screen 2: Year to date -->
-<section class="screen" aria-labelledby="ytd-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
+<section class="screen" hidden aria-labelledby="ytd-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
 <div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
