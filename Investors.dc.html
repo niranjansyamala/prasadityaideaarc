@@ -56,10 +56,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E3
 header{position:sticky;top:0;z-index:20}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 
-html{scroll-padding-top:140px;scroll-behavior:smooth}
+html{scroll-padding-top:166px;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 .crumb{color:#C5CAD6;text-decoration:none}.crumb:hover{color:#E3B42A}
-.subnav-wrap{position:sticky;top:81px;z-index:15;background:#FFFFFF;border-bottom:1px solid #E3E1D9}
+.subnav-wrap{position:sticky;top:107px;z-index:15;background:#FFFFFF;border-bottom:1px solid #E3E1D9}
 @media (max-width: 900px){.subnav-wrap{position:static}html{scroll-padding-top:90px}}
 .idocs-cb{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}#issue-docs{display:none}.idocs-cb:checked~#issue-docs{display:block}.idocs-cb:focus-visible~.idocs-head .idocs-btn{outline:2px solid #152238;outline-offset:2px}
 .subnav{overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}
@@ -81,6 +81,7 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 .tl:last-child::before{display:none}
 .tl-dot{position:absolute;left:134px;top:6px;width:11px;height:11px;border-radius:50%;background:#E3B42A;box-shadow:0 0 0 4px #F7F5EF}
 @media (max-width: 700px){.tl{grid-template-columns:1fr;padding-left:28px}.tl::before{left:5px}.tl-dot{left:0}}
+@media (max-width: 900px){.hdr-former{display:none}}
 </style>
 </helmet>
 <div style="background: #FFFFFF; color: #2A2F3A; font-family: 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; min-width: 0; overflow-x: hidden">
@@ -90,8 +91,9 @@ html{scroll-padding-top:140px;scroll-behavior:smooth}
 <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
 <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #152238; min-width: 0">
 <img src="./assets/7dcde562336d4a72872a647d4a2b5a9d.png" alt="Prasaditya" style="height: 54px; width: auto; flex: none">
-<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 290px">
 <span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 20px; line-height: 1.1">Prasaditya ARC Limited</span>
+<span class="hdr-former" style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.02em; color: #5F6673">Formerly Pridhvi Asset Reconstruction and Securitisation Company Limited</span>
 <span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.02em; color: #5F6673">Registered with the Reserve Bank of India</span>
 </span>
 </a>

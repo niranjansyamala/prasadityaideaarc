@@ -54,12 +54,13 @@ input:focus,textarea:focus{outline:none;border-color:#E3B42A;box-shadow:0 0 0 3p
 @media (prefers-reduced-motion: reduce){.in,.kb,.rv{animation:none}details[open]>div{animation:none}.tile .more,.nav-a,.sub,.btn-g,.btn-o,.btn-ow,.btn-on,.pdf,.more,.fl,.menu-btn,details>summary::after{transition:none}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E3B42A;outline-offset:3px}
 header{position:sticky;top:0;z-index:20}
-html{scroll-snap-type:y mandatory;scroll-padding-top:81px;scroll-behavior:smooth}
-.screen{min-height:calc(clamp(640px, 100vh, 1100px) - 81px);scroll-snap-align:start;box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-padding-top:107px;scroll-behavior:smooth}
+.screen{min-height:calc(clamp(640px, 100vh, 1100px) - 107px);scroll-snap-align:start;box-sizing:border-box}
 footer{scroll-snap-align:end}
 @media (max-width: 900px){html{scroll-snap-type:y proximity;scroll-padding-top:79px}.screen{min-height:calc(clamp(560px, 100vh, 1100px) - 79px)}}
 section[hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width: 900px){.hdr-former{display:none}}
 </style>
 </helmet>
 <div style="background: #FFFFFF; color: #2A2F3A; font-family: 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.65; min-width: 0; overflow-x: hidden">
@@ -69,8 +70,9 @@ section[hidden]{display:none !important}
 <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
 <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #152238; min-width: 0">
 <img src="./assets/7dcde562336d4a72872a647d4a2b5a9d.png" alt="Prasaditya" style="height: 54px; width: auto; flex: none">
-<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 290px">
 <span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 20px; line-height: 1.1">Prasaditya ARC Limited</span>
+<span class="hdr-former" style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.02em; color: #5F6673">Formerly Pridhvi Asset Reconstruction and Securitisation Company Limited</span>
 <span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.02em; color: #5F6673">Registered with the Reserve Bank of India</span>
 </span>
 </a>
