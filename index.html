@@ -57,14 +57,14 @@ input:focus,textarea:focus{outline:none;border-color:#E3B42A;box-shadow:0 0 0 3p
 .kb{animation:settle 16s ease-out both}
 @supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
 @media (max-width: 900px){.menu-btn{display:inline-flex !important}.nav-links{display:none !important}.nav-links.open{display:flex !important;flex-direction:column;align-items:stretch;width:100%;gap:0;padding-top:6px}.nav-links.open a{padding:14px 0;border-bottom:1px solid #E3E1D9;background:none}.nav-links.open .nav-on{color:#8A6508}.nav-links.open .nav-dd{flex-direction:column;align-items:stretch}.nav-links.open .nav-ddm{display:block;position:static;min-width:0;padding:0 0 0 16px;border:0;box-shadow:none}.nav-links.open .btn-g,.nav-links.open .btn-on{justify-content:center;margin-top:12px;border-bottom:0}}
-@media (max-width: 700px){.deco{display:none}.sec{padding-block:48px !important}.kv{grid-template-columns:1fr !important;gap:2px 0 !important}.flow{flex-direction:column !important}.flow .arr{transform:rotate(90deg)}.subnav{flex-wrap:nowrap !important}.hero-pad{padding-block:56px 48px !important}}
+@media (max-width: 700px){.deco{display:none}.sec,.screen>.rv{padding-block:48px !important}.kv{grid-template-columns:1fr !important;gap:2px 0 !important}.flow{flex-direction:column !important}.flow .arr{transform:rotate(90deg)}.subnav{flex-wrap:nowrap !important}.hero-pad{padding-block:56px 48px !important}}
 @media (prefers-reduced-motion: reduce){.in,.kb,.rv{animation:none}details[open]>div{animation:none}.tile .more,.nav-a,.sub,.btn-g,.btn-o,.btn-ow,.btn-on,.pdf,.more,.fl,.menu-btn,details>summary::after{transition:none}}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #E3B42A;outline-offset:3px}
 header{position:sticky;top:0;z-index:20}
-html{scroll-snap-type:y mandatory;scroll-padding-top:107px;scroll-behavior:smooth}
-.screen{min-height:calc(clamp(640px, 100vh, 1100px) - 107px);scroll-snap-align:start;box-sizing:border-box}
-footer{scroll-snap-align:end}
-@media (max-width: 900px){html{scroll-snap-type:y proximity;scroll-padding-top:79px}.screen{min-height:calc(clamp(560px, 100vh, 1100px) - 79px)}}
+html{scroll-padding-top:107px;scroll-behavior:smooth}
+.screen{box-sizing:border-box}
+.tile .more{margin-top:auto !important}
+@media (max-width: 900px){html{scroll-padding-top:79px}}
 section[hidden]{display:none !important}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 @media (max-width: 900px){.hdr-former{display:none}}
@@ -106,7 +106,7 @@ section[hidden]{display:none !important}
 <img src="./assets/9be665a12a29b2cf5b623cc5c3f690e2.jpg" alt="" class="kb" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.28; transform-origin: center bottom">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #152238 0%, #152238 8%, rgba(21,34,56,0.35) 100%)"></div>
 </div>
-<div class="hero-pad" style="position: relative; width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px 64px; display: flex; flex-direction: column; gap: 56px">
+<div class="hero-pad" style="position: relative; width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px 64px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-direction: column; gap: 24px; max-width: 820px">
 <h1 class="in" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.12; text-wrap: balance">Creating value through the revival and reconstruction of impaired assets.</h1>
 <p class="in in-2" style="margin: 0; font-size: 19px; color: #D7DBE3; max-width: 720px; text-wrap: pretty">Prasaditya ARC Limited, formerly PARAS, is an asset reconstruction company registered with the Reserve Bank of India under the SARFAESI Act, 2002. Since 2008 we have acquired stressed assets from banks and financial institutions and worked them to resolution.</p>
@@ -125,7 +125,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 2: Year to date -->
 <section class="screen" hidden aria-labelledby="ytd-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <h2 id="ytd-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">Performance, year to date</h2>
@@ -145,29 +145,29 @@ section[hidden]{display:none !important}
 
 <!-- Screen 3: Where to go -->
 <section class="screen" aria-labelledby="go-h" style="background: #F7F5EF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <h2 id="go-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What most visitors come for</h2>
 <p style="margin: 0; font-size: 17px; color: #4B5160">The four things people use this site for, one click away.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 40px">
 <a href="Auctions.dc.html" class="tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2A2F3A"><span class="rule" aria-hidden="true"></span>
-<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; color: #152238">E-auction and tender notices</span>
-<span style="font-size: 16px; color: #4B5160">Twelve sale notices under the SARFAESI Act are currently published, with tender documents and annexures for each.</span>
+<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25; color: #152238">E-auction and tender notices</span>
+<span style="font-size: 16px; color: #4B5160">Two sale notices under the SARFAESI Act are currently published, with tender documents and annexures for each.</span>
 <span class="more" style="align-self: flex-start; margin-top: 4px">Open the notice board</span>
 </a>
 <a href="Investors.dc.html" class="tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2A2F3A"><span class="rule" aria-hidden="true"></span>
-<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; color: #152238">Investor Relations</span>
+<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25; color: #152238">Investor Relations</span>
 <span style="font-size: 16px; color: #4B5160">The Draft Red Herring Prospectus when filed, restated financial information, governance policies and the grievance contact.</span>
 <span class="more" style="align-self: flex-start; margin-top: 4px">For shareholders and investors</span>
 </a>
 <a href="Financials.dc.html" class="tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2A2F3A"><span class="rule" aria-hidden="true"></span>
-<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; color: #152238">Annual reports</span>
+<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25; color: #152238">Annual reports</span>
 <span style="font-size: 16px; color: #4B5160">Every annual report since 2008-09, extracts of the annual return, and the regulatory disclosures we publish.</span>
 <span class="more" style="align-self: flex-start; margin-top: 4px">Reports and disclosures</span>
 </a>
 <a href="Contact.dc.html" class="tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #2A2F3A"><span class="rule" aria-hidden="true"></span>
-<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 24px; color: #152238">Customer grievance redressal</span>
+<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25; color: #152238">Customer grievance redressal</span>
 <span style="font-size: 16px; color: #4B5160">Mr. K.V. Ramakrishna Prasad, Vice President (Legal &amp; Resolutions), is the Grievance Redressal Officer. Phone 040-41413333.</span>
 <span class="more" style="align-self: flex-start; margin-top: 4px">Contact details</span>
 </a>
@@ -177,7 +177,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 4: What an ARC does -->
 <section class="screen" aria-labelledby="how-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 44px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px 72px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 id="how-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">What an asset reconstruction company does</h2>
@@ -213,19 +213,19 @@ section[hidden]{display:none !important}
 
 <!-- Screen 5: Why Prasaditya ARC -->
 <section class="screen" aria-labelledby="why-h" style="background: #F7F5EF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 40px">
 <h2 id="why-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; max-width: 760px">The company at a glance</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 40px">
 <div style="display: flex; flex-direction: column; gap: 12px"><span class="rule" aria-hidden="true"></span>
-<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px">Regulatory standing</h3>
+<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25">Regulatory standing</h3>
 <p style="margin: 0; font-size: 16px; color: #4B5160">Registered with the Reserve Bank of India since 9 April 2008 under Section 3 of the SARFAESI Act, 2002. A fresh Certificate of Registration in the new name was issued on 24 April 2026.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px"><span class="rule" aria-hidden="true"></span>
-<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px">Management experience</h3>
+<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25">Management experience</h3>
 <p style="margin: 0; font-size: 16px; color: #4B5160">Our Managing Director headed recovery and legal at Andhra Bank and presided over Debts Recovery Tribunal I, Hyderabad.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px"><span class="rule" aria-hidden="true"></span>
-<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px">Governance and disclosure</h3>
+<h3 style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 22px; line-height: 1.25">Governance and disclosure</h3>
 <p style="margin: 0; font-size: 16px; color: #4B5160">Annual reports published every year since 2008-09, a Fair Practice Code, a customer grievance redressal policy, and public e-auctions of secured assets.</p>
 </div>
 </div>
@@ -234,7 +234,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 6: Current e-auctions -->
 <section class="screen" aria-labelledby="auc-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <h2 id="auc-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">Current e-auction notices</h2>
@@ -263,7 +263,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 7: Leadership -->
 <section class="screen" aria-labelledby="ld-h" style="background: #F7F5EF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <h2 id="ld-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15">Leadership</h2>
@@ -302,7 +302,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 8: Investor Relations -->
 <section class="screen" aria-labelledby="ir-h" style="background: #152238; color: #D7DBE3; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px 56px; align-items: start">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 id="ir-h" class="hd" style="margin: 0; font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; color: #FFFFFF">Investor Relations</h2>
 <p style="margin: 0; font-size: 17px">The documents required under the Companies Act, 2013 and the SEBI ICDR Regulations, 2018 in connection with the proposed public offering, kept in one place and published as they are filed.</p>
@@ -327,7 +327,7 @@ section[hidden]{display:none !important}
 
 <!-- Screen 9: Group and partners -->
 <section class="screen" hidden aria-labelledby="grp-h" style="background: #FFFFFF; display: flex; flex-direction: column; justify-content: center">
-<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 64px; display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="width: 100%; box-sizing: border-box; max-width: 1248px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 72px; display: flex; flex-direction: column; gap: 56px">
 <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center">
 <img src="./assets/7dcde562336d4a72872a647d4a2b5a9d.png" alt="Prasaditya Group" style="height: 170px; width: auto; max-width: 100%; flex: none">
 <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0; flex: 1 1 420px">
