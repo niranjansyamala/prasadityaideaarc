@@ -31,7 +31,14 @@ img{max-width:100%}
 .rule{display:block;width:40px;height:3px;background:#E3B42A;flex:none}
 .hd::before{content:"";display:block;width:40px;height:3px;background:#E3B42A;margin-bottom:16px}.hd-c::before{margin-left:auto;margin-right:auto}
 .num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#152238;color:#E3B42A;font-family:Lora,Georgia,serif;font-weight:600;font-size:17px;line-height:1}
-.fl{color:#C5CAD6;text-decoration:none}.fl:hover{color:#E3B42A}
+.fl{color:#C5CAD6;text-decoration:none}
+.ft{font-size:13px;line-height:1.6}.ft-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.75fr) minmax(0,1.05fr) 272px;gap:32px}
+.ft-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.ft-h{margin-bottom:4px;font-family:Montserrat,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:13px;line-height:1.4;color:#E3B42A}
+.ft-s{font-size:12px}.ft-m{white-space:nowrap}
+@media (max-width: 1100px){.ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 900px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-col .fl{padding-block:6px}.ft-col{gap:4px}}
+@media (max-width: 700px){.ft-brand,.ft-full{grid-column:1/-1}.ft-grid{gap:28px 24px}}
+.fl:hover{color:#E3B42A}
 .row:hover{background:#FBF9F3}
 .pdf{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid #D6D3C9;border-radius:2px;background:#FFFFFF;color:#152238;text-decoration:none;font-family:Montserrat,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:12px;white-space:nowrap}.pdf:hover{border-color:#E3B42A;background:#FBF6E6;color:#152238}
 .chip{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:2px;font-family:Montserrat,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:0.02em;white-space:nowrap}
@@ -131,23 +138,23 @@ html{scroll-padding-top:166px;scroll-behavior:smooth}
 </main>
 
 <!-- Footer -->
-<footer style="position: relative; background: #152238; color: #C5CAD6; overflow: hidden; font-size: 15px">
+<footer class="ft" style="position: relative; background: #152238; color: #C5CAD6; overflow: hidden">
 <img src="./assets/9be665a12a29b2cf5b623cc5c3f690e2.jpg" alt="" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0.14; pointer-events: none">
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 56px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 36px 32px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="display: inline-flex; align-self: flex-start; padding: 10px 14px; background: #FFFFFF; border-radius: 2px"><img src="./assets/7dcde562336d4a72872a647d4a2b5a9d.png" alt="Prasaditya" style="height: 72px; width: auto"></span>
-<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 19px; color: #FFFFFF">Prasaditya ARC Limited</span>
-<span style="font-size: 13px">Formerly Pridhvi Asset Reconstruction and Securitisation Company Limited</span>
-<span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px">CIN U67120TG2007PLC053327</span>
+<div class="ft-grid" style="position: relative; max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 40px 32px">
+<div class="ft-col ft-brand">
+<span style="display: inline-flex; align-self: flex-start; padding: 8px 12px; margin-bottom: 6px; background: #FFFFFF; border-radius: 2px"><img src="./assets/7dcde562336d4a72872a647d4a2b5a9d.png" alt="Prasaditya" style="height: 52px; width: auto"></span>
+<span style="font-family: Lora, Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #FFFFFF">Prasaditya ARC Limited</span>
+<span class="ft-s">Formerly Pridhvi Asset Reconstruction and Securitisation Company Limited</span>
+<span class="ft-s">CIN U67120TG2007PLC053327</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 13px; color: #E3B42A">Registered and corporate office</span>
-<span>D.No. 1-55, Raja Praasadamu, 4th Floor, Wing-I, Masjid Banda Road, Kondapur, Hyderabad, Telangana 500 084, India</span>
+<div class="ft-col ft-full">
+<span class="ft-h">Registered and corporate office</span>
+<span>D.No. 1-55, Raja Praasadamu, 4th Floor, Wing-I, Masjid Banda Road, Kondapur, Hyderabad, Telangana 500&nbsp;084, India</span>
 <span>+91-40-41413333</span>
 <span>co@prasadityaarc.co.in</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 13px; color: #E3B42A">Company</span>
+<div class="ft-col">
+<span class="ft-h">Company</span>
 <a href="About.dc.html" class="fl">About</a>
 <a href="Leadership.dc.html" class="fl">Leadership</a>
 <a href="Business.dc.html" class="fl">Business</a>
@@ -155,8 +162,8 @@ html{scroll-padding-top:166px;scroll-behavior:smooth}
 <a href="Careers.dc.html" class="fl">Careers</a>
 <a href="Contact.dc.html" class="fl">Contact</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 13px; color: #E3B42A">Investor Relations</span>
+<div class="ft-col">
+<span class="ft-h">Investor Relations</span>
 <a href="Investors.dc.html" class="fl">Investor Relations</a>
 <a href="Investors.dc.html#ipo" class="fl">IPO</a>
 <a href="Financials.dc.html" class="fl">Financial information</a>
@@ -165,16 +172,16 @@ html{scroll-padding-top:166px;scroll-behavior:smooth}
 <a href="Ipo.dc.html" class="fl">About the proposed offering</a>
 <a href="Investors.dc.html#grievance" class="fl">Investor grievance redressal</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 13px; color: #E3B42A">Grievance redressal</span>
+<div class="ft-col ft-full">
+<span class="ft-h">Grievance redressal</span>
 <span>Mr. K.V. Ramakrishna Prasad<br>Vice President (Legal &amp; Resolutions)</span>
 <span>040-41413333</span>
-<span style="overflow-wrap: anywhere">ramakrishnaprasadkv@prasadityaarc.co.in</span>
-<span style="font-size: 13px">Credit information bureau complaints: customercare@prasadityaarc.co.in</span>
+<span class="ft-m">ramakrishnaprasadkv@prasadityaarc.co.in</span>
+<span class="ft-s">Credit information bureau complaints:<br>customercare@prasadityaarc.co.in</span>
 </div>
 </div>
 <div style="position: relative; border-top: 1px solid #2C3B57">
-<div style="max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 13px">
+<div style="max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 12px">
 <span>© 2026 Prasaditya ARC Limited. All rights reserved.</span>
 <span style="display: flex; gap: 16px"><a href="#" class="fl">Privacy Policy</a><a href="#" class="fl">Website T&amp;C</a></span>
 </div>
